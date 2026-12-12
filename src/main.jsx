@@ -141,7 +141,7 @@ function App() {
         </button>)}
       </div>
     </section>
-    <footer className="footer shell"><span><Icon name="star" size={13}/>Ad astra abyssosque.</span><small>A Genshin Impact fan creation</small></footer>
+    <footer className="footer shell"><span><Icon name="star" size={13}/>Ad astra abyssosque.</span></footer>
     {inside && <Immersive regions={regions} initial={region} select={select} gift={gift} origin={inside} close={()=>setInside(null)} openLetter={()=>setModal('letter')} extra={<SoundToggle/>}/>}
     {modal && <GiftDialog kind={modal} region={region} close={()=>setModal(null)}/>}
   </div>;
