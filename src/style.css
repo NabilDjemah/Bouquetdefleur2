@@ -75,9 +75,11 @@ h1 em { color:#eaca94; font-weight:500; }
 .storm-stroke { animation:trace .38s .25s steps(9,end) backwards, flicker 1.1s .25s linear 1; }
 .storm-stroke.fork { animation-delay:.5s; }
 .finish-stroke { animation:trace-out 2.5s 1.2s cubic-bezier(.45,0,.2,1) both; }
-.sky-lantern { animation:lantern-rise 1.9s var(--lag) var(--ease-out) backwards, hover-drift 5.5s var(--phase) ease-in-out infinite alternate; }
-.air-seed { animation:seed-in 1.5s var(--lag) var(--ease-out) backwards, hover-drift 4.3s var(--phase) ease-in-out infinite alternate; }
-.loose-sakura { animation:seed-in 1.2s var(--lag) var(--ease-out) backwards, petal-sway 4.6s var(--phase) ease-in-out infinite alternate; }
+.floaters { position:absolute; inset:0; pointer-events:none; }
+.floater { position:absolute; display:block; overflow:visible; will-change:transform, opacity; }
+.floater-lantern { animation:lantern-rise 1.9s var(--lag) var(--ease-out) backwards, hover-drift 5.5s var(--phase) ease-in-out infinite alternate; }
+.floater-seed { animation:seed-in 1.5s var(--lag) var(--ease-out) backwards, hover-drift 4.3s var(--phase) ease-in-out infinite alternate; }
+.floater-petal { animation:seed-in 1.2s var(--lag) var(--ease-out) backwards, petal-sway 4.6s var(--phase) ease-in-out infinite alternate; }
 .ritual { position:absolute; inset:0; transform-origin:51% 88%; animation:arrange .9s .2s var(--ease-out) backwards; }
 .layer-a { transform-origin:50% 82%; animation:fan-open 1.15s .35s var(--ease-out) backwards; }
 .layer-c { transform-origin:51.3% 83.4%; animation:wrap-close 1s 1.15s var(--ease-out) backwards; }
@@ -88,10 +90,17 @@ h1 em { color:#eaca94; font-weight:500; }
   .jade-tassel, .prayer-charm { transform-origin:286px 380px; }
   .art-button:hover .silk-streamers { transform-origin:283px 363px; animation:streamer-wave 2.6s ease-in-out infinite alternate; }
 }
-@media (hover:none) { .sky-lantern { animation-iteration-count:1,3; } .air-seed, .loose-sakura { animation-iteration-count:1,3; } }
 .ritual, .layer-a, .layer-c, .layer-moon, .layer-ring, .bloom-layer { will-change:transform, opacity; }
 @media (hover:none) { .petal-fold { animation:none; } }
 .app.is-inside .night *, .app.is-inside .night::after { animation-play-state:paused !important; }
+@media (hover:none) {
+  .layer-ring { animation:ring-in 1.8s .15s var(--ease-out) backwards; }
+  .art-stage { animation:none; }
+  .im-aura { animation:none; opacity:.8; }
+  .im-petals i:nth-child(n+7) { display:none; }
+  .firmament i:nth-child(8n), .night::after { animation:none; }
+}
+.im-stage[data-live] ~ .im-bottom, .immersive:has(.im-stage[data-live]) .im-petals i { animation-play-state:paused; }.art-stage[data-settled] .ritual, .art-stage[data-settled] .layer-a, .art-stage[data-settled] .layer-c, .art-stage[data-settled] .layer-moon, .art-stage[data-settled] .bloom-layer { will-change:auto; }
 .bloom-spark { opacity:0; animation:spark 1.7s var(--lag) ease-out both; }
 .scatter { position:absolute; pointer-events:none; }
 .scatter i { position:absolute; width:6px; height:10px; border-radius:80% 8% 65% 25%; animation: drift 1.1s ease-out forwards; }

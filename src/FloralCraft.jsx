@@ -23,6 +23,7 @@ export function Backing({ region, id }) {
   </g>;
   if (region === 'inazuma') return <g>
     <defs>
+      <g id={`${id}-mini`}>{range(5).map(i=><ellipse key={i} cy="-14" rx="11" ry="15" transform={`rotate(${i*72})`} fill="#f4cbdc" stroke="#d98fb0" strokeWidth="1.2"/>)}<circle r="5" fill="#cf6f96"/></g>
       <linearGradient id={`${id}-fan`} x1="0" y1="1" x2="1" y2="0"><stop stopColor="#544763"/><stop offset=".55" stopColor="#ac89a0"/><stop offset="1" stopColor="#edc8bd"/></linearGradient>
     </defs>
     <g strokeLinejoin="round"><path d="m280 368-121-123 7-29 20-2 6-23 25 1 10-23 25 5 17-24 22 10 17-18 23 14 20-10 21 19 17-2 21 25-1 27Z" fill={url('fan')} stroke="#e2c5b0"/>
@@ -33,7 +34,7 @@ export function Backing({ region, id }) {
       <path d="M312 213q18-42 42-58 35-16 50-19l23-20-13 24q-74 17-102 73ZM327 130l5-37-10-31 3 30-6 42Z" fill="#806477"/>
       <path d="M320 174q0-48 28-75t61-35m-59 93 46-30" fill="none" stroke="#b29595" strokeWidth="1.2"/>
     </g>
-    {[[425,47,.18,12],[400,67,.33,18],[378,81,.23,-10],[356,101,.3,0],[332,95,.21,24],[322,68,.23,-20],[429,117,.23,-23],[405,137,.29,21],[374,145,.24,11]].map(([x,y,s,a])=><use key={x} href={`#${id}-flower0`} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}/>)}
+    {[[425,47,.18,12],[400,67,.33,18],[378,81,.23,-10],[356,101,.3,0],[332,95,.21,24],[322,68,.23,-20],[429,117,.23,-23],[405,137,.29,21],[374,145,.24,11]].map(([x,y,s,a])=><use key={x} href={`#${id}-mini`} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}/>)}
   </g>;
   return <g>
     <path d="M281 388Q194 320 133 212l44 16 5-59 49 26 30-57 49 51 48-31 15 53 50-8q-24 97-133 189Z" fill={url('tissue')} stroke="#d4bd93"/>

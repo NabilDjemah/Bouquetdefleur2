@@ -1,7 +1,7 @@
-import { memo, useEffect, useId, useLayoutEffect, useState } from 'react';
+import { memo, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { regions } from './regions';
 import { Backing, Finish } from './FloralCraft';
-import { MoonScreen, Invocation, Flourish } from './Invocation';
+import { MoonScreen, Invocation, Flourish, Floaters } from './Invocation';
 import { Bloom, FloralDefs } from './flora';
 
 const seq = n => Array.from({ length: n }, (_, i) => i);
@@ -110,13 +110,26 @@ const pct = (v, o, d) => `${((v - o) / d * 100).toFixed(3)}%`;
 export const BouquetArt = memo(function BouquetArt({ region, replay = 0 }) {
   const id = `fl-${region.id}`, own = !loaded.has(region.id), blooms = arrangements[region.id], greens = foliage[region.id];
   const use = (name, x, y, angle, scale, i) => <use key={i} href={`#${id}-${name}`} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}/>;
-  return <div className={`art-stage art-${region.id}`} role="img" aria-label={`${region.flowers.join(' and ')}. ${region.craft}`}>
+  const stage = useRef(null), [st, setSt] = useState({ r: replay, s: 0 }), step = st.r === replay ? st.s : 0;
+  useEffect(() => {
+    let s = 0, raf;
+    const tick = () => { setSt({ r: replay, s: ++s }); if (s < 3) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [replay]);
+  useEffect(() => {
+    const el = stage.current; el.removeAttribute('data-settled');
+    const t = setTimeout(() => el.setAttribute('data-settled', ''), 4400);
+    return () => clearTimeout(t);
+  }, [replay]);
+  return <div ref={stage} className={`art-stage art-${region.id}`} role="img" aria-label={`${region.flowers.join(' and ')}. ${region.craft}`}>
     <svg key={`moon-${replay}`} className="layer layer-moon" viewBox={VB} aria-hidden="true"><MoonScreen region={region.id} id={id}/></svg>
     <svg className="layer layer-back" viewBox={VB} aria-hidden="true"><g key={replay}><Invocation region={region.id} id={id}/></g></svg>
+    <Floaters key={`fl-${replay}`} region={region.id} id={id}/>
     <svg key={`ring-${replay}`} className="layer layer-ring" viewBox={VB} aria-hidden="true"><Astrolabe/></svg>
     {own && <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><FloralDefs region={region} id={id}/></svg>}
     <div className="ritual" key={replay} aria-hidden="true">
-      <svg className="layer layer-a" viewBox={VB}>
+      {step >= 1 && <svg className="layer layer-a" viewBox={VB}>
         <g className="backing"><Backing region={region.id} id={id}/></g>
         <g>{blooms.map(([x,y],i)=><g key={i} fill="none"><path d={`M${286+i%4} 383 Q${x+12} ${y+62} ${x} ${y}`} stroke="#1e3a2e" strokeWidth="4.1"/><path d={`M${285+i%4} 383 Q${x+11} ${y+62} ${x-.8} ${y}`} stroke={i%2 ? '#8fae84' : '#6f9370'} strokeWidth="1.5" opacity=".85"/></g>)}</g>
         <g>
@@ -125,8 +138,8 @@ export const BouquetArt = memo(function BouquetArt({ region, replay = 0 }) {
           {greens.lace.map(([x,y,a,s],i)=>use('lace',x,y,a,s,i))}
           {greens.buds.map(([x,y,a,s,k],i)=><g key={i}><path d={`M283 369Q${x+12} ${y+72} ${x} ${y}`} fill="none" stroke="#6f8e6c" strokeWidth="2"/>{use(`bud${k}`,x,y,a,s,i)}</g>)}
         </g>
-      </svg>
-      {blooms.map(([x,y,s,a,k],i)=>{
+      </svg>}
+      {step >= 2 && blooms.map(([x,y,s,a,k],i)=>{
         const num = typeof k === 'number', type = region.types[num ? k : 0], sz = s * SIZE[type], sq = i % 4 === 2 ? .8 : 1, half = 58 * sz, g = `${id}-${num ? k : 0}`, big = s >= 1 && num;
         return <svg key={i} className="bloom-layer" viewBox="-58 -58 116 116" style={{ left: pct(x - half, 41, 478), top: pct(y - half, 7, 453), width: pct(half * 2 + 41, 41, 478), height: pct(half * 2 + 7, 7, 453), transform: `rotate(${a}deg) scale(1 ${sq})`, '--delay': `${410 + i * 64}ms` }}>
           <g transform={`rotate(${-a}) translate(6 9)`}><ellipse rx="49" ry="45" fill={`url(#${id}-shadow)`}/></g>
@@ -134,8 +147,8 @@ export const BouquetArt = memo(function BouquetArt({ region, replay = 0 }) {
           <g transform={`rotate(${-a})`}><ellipse cx="-12" cy="-14" rx="30" ry="24" fill={`url(#${id}-lit)`}/></g>
         </svg>;
       })}
-      <svg className="layer layer-c" viewBox={VB}>{region.id==='liyue' ? <JadeWrap id={id}/> : <Finish region={region.id} id={id}/>}</svg>
-      <svg className="layer layer-fx" viewBox={VB}><Flourish region={region.id}/></svg>
+      {step >= 3 && <><svg className="layer layer-c" viewBox={VB}>{region.id==='liyue' ? <JadeWrap id={id}/> : <Finish region={region.id} id={id}/>}</svg>
+      <svg className="layer layer-fx" viewBox={VB}><Flourish region={region.id}/></svg></>}
     </div>
   </div>;
 });

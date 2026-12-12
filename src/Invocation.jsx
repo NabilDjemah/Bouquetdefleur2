@@ -28,15 +28,14 @@ export function MoonScreen({ region, id }) {
   </g>;
 }
 
-function Lantern({ x,y,s,i,id }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}><g className="sky-lantern" style={{'--lag':`${i*145}ms`,'--phase':`${-i*1.9}s`}}>
+function LanternArt({ id }) {
+  return <g>
     <circle r="31" fill={`url(#${id}-lantern-glow)`}/>
     <path d="m-9-13 8-4 11 4 3 11-6 13-10 2-6-14Z" fill={`url(#${id}-lantern-paper)`} stroke="#ebba7c" strokeWidth="1"/>
     <path d="m-9-13 8 3 11-3m-11 3 2 20m3-22 1 21M-6 9l6 3 8-2" fill="none" stroke="#a97551" strokeWidth=".8"/>
     <path d="m-4 11 5 1 6-2-1 3-5 2-5-2Z" fill="#e9bd7b"/><path d="M1 14v5" stroke="#d2a36b" strokeWidth="1"/>
-  </g></g>;
+  </g>;
 }
-
 function Geo({ id }) {
   return <g>
     <defs>
@@ -47,7 +46,6 @@ function Geo({ id }) {
       <path className="spell-trace" pathLength="1" d="m279 18 191 194-71 74-14-14 57-60L279 47 115 213l58 57-14 15-72-73Z"/>
       <path className="spell-trace second-stroke" pathLength="1" d="m88 216 192 189 189-192m-71-42 40 42-41 41-14-14 26-27-23-24"/>
     </g>
-    {[[123,127,.95],[447,149,1.07],[397,66,.56],[105,274,.54],[454,290,.49]].map(([x,y,s],i)=><Lantern key={i} x={x} y={y} s={s} i={i} id={id}/>)}
   </g>;
 }
 
@@ -65,7 +63,6 @@ function Wind() {
       <path className="spell-trace second-stroke" pathLength="1" stroke="#98d5c7" strokeWidth="1.2" d="M69 313c105 38 310-33 375-128 43-72-3-123-63-106M78 250c-18-29 5-69 50-83"/>
       <path stroke="#a6daca" opacity=".4" strokeWidth=".9" d="M75 310c46 24 156 12 229-17m65-40c59-37 83-79 77-108m-17-35c-10-9-30-11-42-7"/>
     </g>
-    {[[101,238,.78],[127,154,.85],[411,84,.85],[443,140,.67],[455,216,1.1],[381,327,.64]].map(([x,y,s],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${i*28-32}) scale(${s})`}><g className="air-seed" style={{'--lag':`${i*110}ms`,'--phase':`${-i*1.4}s`}}><Seed/></g></g>)}
   </g>;
 }
 
@@ -76,14 +73,32 @@ function Electro() {
       <path className="storm-stroke" pathLength="1" stroke="#f0c9ff" strokeWidth="2.7" d="m419 34-36 46 9 2-38 39 10-25-11 3 23-29-9 3Z"/>
       <path className="storm-stroke fork" pathLength="1" stroke="#d2b5ff" strokeWidth="1.55" d="m382 79 33 5 11-13 22 5m-85 33-31 6-17 21M144 230l-43 42 16-4-28 38 42-41-10 2 23-37Z"/>
     </g>
-    {[[119,136,.94],[156,88,.65],[102,222,.62],[143,300,.9],[395,108,.7],[444,187,.91],[427,271,.66],[358,341,.58]].map(([x,y,s],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${i*59}) scale(${s})`}>
-      <g className="loose-sakura" style={{'--lag':`${i*90}ms`,'--phase':`${-i*.95}s`}}>
-        <path d="M-1 8q-8-4-7-11 0-5 4-9l2 3 4-4q7 6 5 12-1 5-8 9Z" fill={i%2 ? '#eac1d0' : '#db99b6'}/><path d="M-1 7q0-7 4-15" stroke="#b7799b" fill="none" strokeWidth=".8"/>
-      </g>
-    </g>)}
   </g>;
 }
 
+
+const pct = (v, o, d) => `${((v - o) / d * 100).toFixed(3)}%`;
+const FLOATERS = {
+  liyue: { kind: 'lantern', half: 34, list: [[123,127,.95],[447,149,1.07],[397,66,.56],[105,274,.54],[454,290,.49]], lag: 145, phase: 1.9 },
+  mondstadt: { kind: 'seed', half: 22, list: [[101,238,.78],[127,154,.85],[411,84,.85],[443,140,.67],[455,216,1.1],[381,327,.64]], lag: 110, phase: 1.4 },
+  inazuma: { kind: 'petal', half: 15, list: [[119,136,.94],[156,88,.65],[102,222,.62],[143,300,.9],[395,108,.7],[444,187,.91],[427,271,.66],[358,341,.58]], lag: 90, phase: .95 },
+};
+
+export function Floaters({ region, id }) {
+  const { kind, half, list, lag, phase } = FLOATERS[region];
+  return <div className="floaters" aria-hidden="true">{list.map(([x, y, s], i) => {
+    const h = half * s;
+    return <svg key={i} className={`floater floater-${kind}`} viewBox={`${-half} ${-half} ${half * 2} ${half * 2}`} style={{ left: pct(x - h, 41, 478), top: pct(y - h, 7, 453), width: pct(h * 2 + 41, 41, 478), height: pct(h * 2 + 7, 7, 453), '--lag': `${i * lag}ms`, '--phase': `${-i * phase}s` }}>
+      {kind === 'lantern' ? <LanternArt id={id}/> : <g transform={`rotate(${kind === 'seed' ? i * 28 - 32 : i * 59})`}>{kind === 'seed' ? <Seed/> : <Sakura i={i}/>}</g>}
+    </svg>;
+  })}</div>;
+}
+
+function Sakura({ i }) {
+  return <g>
+    <path d="M-1 8q-8-4-7-11 0-5 4-9l2 3 4-4q7 6 5 12-1 5-8 9Z" fill={i%2 ? '#eac1d0' : '#db99b6'}/><path d="M-1 7q0-7 4-15" stroke="#b7799b" fill="none" strokeWidth=".8"/>
+  </g>;
+}
 export function Invocation({ region,id }) {
   return region==='liyue' ? <Geo id={id}/> : region==='mondstadt' ? <Wind/> : <Electro/>;
 }
