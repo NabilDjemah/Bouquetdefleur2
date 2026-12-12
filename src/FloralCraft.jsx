@@ -36,6 +36,15 @@ export function Backing({ region, id }) {
     </g>
     {[[425,47,.18,12],[400,67,.33,18],[378,81,.23,-10],[356,101,.3,0],[332,95,.21,24],[322,68,.23,-20],[429,117,.23,-23],[405,137,.29,21],[374,145,.24,11]].map(([x,y,s,a])=><use key={x} href={`#${id}-mini`} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}/>)}
   </g>;
+  if (region === 'snezhnaya') return <g>
+    <defs><linearGradient id={`${id}-ice`} x1="0" y1="1" x2="0" y2="0"><stop stopColor="#7fb2e3" stopOpacity=".18"/><stop offset=".6" stopColor="#d9efff" stopOpacity=".72"/><stop offset="1" stopColor="#fff" stopOpacity=".95"/></linearGradient></defs>
+    {[[-62,1.1],[-32,1.5],[0,1.62],[30,1.5],[60,1.1]].map(([a,s],i)=><use key={i} href={`#${id}-fir`} transform={`translate(283 380) rotate(${a}) scale(${s})`}/>)}
+    {[[285,170,0,1],[205,185,-18,.88],[365,178,17,.94],[150,240,-36,.66],[420,236,34,.68]].map(([x,y,a,s],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
+      <path d="m0 0-10-28L0-112l10 84Z" fill={url('ice')} stroke="#fff" strokeOpacity=".65" strokeWidth=".9"/>
+      <path d="M0 0v-104m-10 76L0-70m10 42L0-62" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth=".8"/>
+      <path d="m-10-28 10 4v-84Z" fill="#fff" opacity=".22"/>
+    </g>)}
+  </g>;
   return <g>
     <path d="M281 388Q194 320 133 212l44 16 5-59 49 26 30-57 49 51 48-31 15 53 50-8q-24 97-133 189Z" fill={url('tissue')} stroke="#d4bd93"/>
     <path d="m137 217 70 45-22-87 73 70 3-99 44 89 51-71-11 94 71-47-123 176Z" fill={url('fold')} stroke="#b2a583"/>
@@ -82,6 +91,29 @@ function SakuraTie({ id }) {
   </g>;
 }
 
+function FrostTie({ id }) {
+  const skin = d => <><path d={d} fill={`url(#${id}-grain)`}/><path d={d} fill={`url(#${id}-sheen)`} opacity=".7"/><path d={d} fill={`url(#${id}-dim)`} opacity=".25"/></>;
+  const silver = `url(#${id}-silver)`;
+  return <g strokeLinejoin="round">
+    <defs>
+      <pattern id={`${id}-flakes`} width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><g fill="none" stroke="#eaf6ff" opacity=".75" strokeWidth=".7" strokeLinecap="round">{range(3).map(i=><path key={i} d="M13 5v16M10.5 7.5 13 9.5l2.5-2M10.5 18.5 13 16.5l2.5 2" transform={`rotate(${i*60} 13 13)`}/>)}</g><circle cx="3" cy="3" r=".8" fill="#eaf6ff" opacity=".6"/></pattern>
+      <linearGradient id={`${id}-silver`} x2="1" y2="1"><stop stopColor="#8196b3"/><stop offset=".35" stopColor="#f6f9fd"/><stop offset=".7" stopColor="#a5b8d1"/><stop offset="1" stopColor="#e4edf8"/></linearGradient>
+    </defs>
+    <path d="m270 361-26 78 26-8 11 14 10-65 8 67 19-12 21 2-39-78Z" fill={silver} stroke="#c9d9ea"/>
+    <path d="m150 237 75 24 53 41 124-79-30 86-75 66-24 8-59-42Z" fill={`url(#${id}-wrap)`} stroke="#d3e6f6" strokeWidth="1.4"/>{skin("m150 237 75 24 53 41 124-79-30 86-75 66-24 8-59-42Z")}
+    <path d="m150 237 75 24 51 61-29-9Z" fill="#a9c6e3"/>{skin("m150 237 75 24 51 61-29-9Z")}<path d="m162 246 61 21 31 36Z" fill="#cfe4f7"/>
+    <path d="m402 223-42 62-95 68-16-41Z" fill="#b9d2ec" stroke="#e1f0fc"/>{skin("m402 223-42 62-95 68-16-41Z")}<path d="m390 237-36 49-88 62-9-29Z" fill={`url(#${id}-flakes)`}/>
+    <path d="m162 253 93 74 16 42-53-37Z" fill={`url(#${id}-flakes)`}/>
+    <path d="m264 352 35-10 10 19-38 14Z" fill={silver} stroke="#e8f3fc"/>
+    <path d="m268 358 33-11m-31 17 35-13m-33 18 34-13" stroke="#fff" strokeOpacity=".7" strokeWidth="1.6" strokeDasharray="3 1.7"/>
+    <g className="prayer-charm">
+      <path d="M286 358q20 9 28 32m-26-32q15 4 24 25" fill="none" stroke={silver} strokeWidth="2.3"/>
+      <g transform="translate(314 392) rotate(-14)"><path d="M0-19 15-10v20L0 19-15 10v-20Z" fill={silver} stroke="#dfeaf6" strokeWidth="1.2"/><path d="M0-12 9-7v14L0 12-9 7v-14Z" fill="#8fb9e0" opacity=".85"/><g fill="none" stroke="#fff" strokeWidth="1" strokeLinecap="round">{range(3).map(i=><path key={i} d="M0-8V8" transform={`rotate(${i*60})`}/>)}</g></g>
+    </g>
+    <g transform="translate(285 359)" fill="#dfeaf6" stroke="#8fa6c4" strokeWidth=".8">{range(6).map(i=><path key={i} d="M0 0l-2.6-8h5.2Z" transform={`rotate(${i*60})`}/>)}<circle r="2.6" fill="#8fb9e0" stroke="#fff"/></g>
+  </g>;
+}
+
 export function Finish({ region, id }) {
-  return region==='mondstadt' ? <WindTie id={id}/> : <SakuraTie id={id}/>;
+  return region==='mondstadt' ? <WindTie id={id}/> : region==='snezhnaya' ? <FrostTie id={id}/> : <SakuraTie id={id}/>;
 }

@@ -9,52 +9,10 @@ import { Crest, Icon, Landscape, Postage } from './Art';
 import { SharedDefs, Specimen } from './Bouquet';
 import Immersive, { HeroStage } from './Immersive';
 import { readGift, regions } from './regions';
+import { SoundToggle, useAmbientMusic } from './Sound';
 import './style.css';
 
 const gift = readGift(window.location.search);
-
-function SoundToggle() {
-  const playing = useRef(null);
-  const [on, setOn] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
-  function stop() {
-    if (!playing.current) return;
-    const { audio, timer } = playing.current;
-    clearInterval(timer);
-    playing.current = null;
-    void audio.close().catch(() => {});
-  }
-  useEffect(() => stop, []);
-  async function toggle() {
-    if (playing.current) { stop(); setOn(false); return; }
-    try {
-      const Audio = window.AudioContext || window.webkitAudioContext;
-      const audio = new Audio();
-      const session = { audio, timer: null };
-      playing.current = session;
-      await audio.resume();
-      if (playing.current !== session) return;
-      let phrase = 0;
-      const chime = () => {
-        const notes = [[62,69,74],[65,69,76],[60,67,72],[62,65,69]][phrase++ % 4];
-        notes.forEach((note,i) => {
-          const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime + .06 + i*.53;
-          osc.frequency.value = 440 * 2 ** ((note-69)/12);
-          gain.gain.setValueAtTime(.0001,t);
-          gain.gain.exponentialRampToValueAtTime(.045,t+.045);
-          gain.gain.exponentialRampToValueAtTime(.0001,t+2.8);
-          osc.connect(gain).connect(audio.destination);
-          osc.start(t); osc.stop(t+2.9);
-          osc.onended = () => { osc.disconnect(); gain.disconnect(); };
-        });
-      };
-      chime(); session.timer = setInterval(chime, 5200); setOn(true);
-    } catch { stop(); setOn(false); setUnavailable(true); }
-  }
-  return <button className="sound-toggle" onClick={toggle} disabled={unavailable} aria-pressed={on} aria-label={unavailable ? 'Sound unavailable' : 'Ambient chimes'}>
-    <Icon name={on ? 'sound' : 'mute'} size={16}/><span>Sound {unavailable ? 'unavailable' : on ? 'on' : 'off'}</span>
-  </button>;
-}
 
 function GiftDialog({ kind, region, close }) {
   const ref = useRef(null);
@@ -92,6 +50,7 @@ function App() {
   const [modal, setModal] = useState(null);
   const [replay, setReplay] = useState(0);
   const [inside, setInside] = useState(null);
+  useAmbientMusic(region.id);
   useEffect(() => { document.title = `A bouquet for ${gift.to}, from ${gift.from} | Teyvat Florist`; }, []);
   function select(next) {
     if (next === region) return;
@@ -134,7 +93,7 @@ function App() {
       <div className="horizon" aria-hidden="true"><b/></div>
     </div>
     <section className="collection shell" aria-labelledby="collection-title">
-      <div className="collection-top"><div><p className="overline"><Icon name="star" size={12}/>The floral atlas</p><h2 id="collection-title">Regional collection</h2></div><span className="folio">Folios <b>01</b><i/>03</span></div>
+      <div className="collection-top"><div><p className="overline"><Icon name="star" size={12}/>The floral atlas</p><h2 id="collection-title">Regional collection</h2></div><span className="folio">Folios <b>01</b><i/>{String(regions.length).padStart(2,'0')}</span></div>
       <div className="region-list" role="group" aria-label="Choose a regional bouquet">
         {regions.map(r=><button key={r.id} className={`region-card ${r===region ? 'selected' : ''}`} aria-pressed={r===region} onClick={()=>select(r)} style={{'--stamp':r.tint}}>
           <Postage region={r}/><span className="card-copy"><small>{r.element} <i/> {r.number}</small><strong>{r.name}</strong><span>{r.epithet}</span></span><span className="select-gem">{r===region && <Icon name="check" size={11}/>}</span>

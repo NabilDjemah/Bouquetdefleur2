@@ -4,6 +4,7 @@ const skies = {
   liyue: ['#f8cf83','#de9860','#a66544',309,161],
   mondstadt: ['#d9efd9','#91cec7','#477f81',307,155],
   inazuma: ['#f4ccd5','#ce8fba','#865c8c',250,158],
+  snezhnaya: ['#e9f6ff','#8fbae3','#3f5f93',300,150],
 };
 
 export function MoonScreen({ region, id }) {
@@ -21,6 +22,7 @@ export function MoonScreen({ region, id }) {
       <g transform={`translate(${cx-105} ${cy-105})`} opacity=".53" fill={deep}>
         {region==='liyue' ? <><path d="m0 148 34-40 9 4 15-19 9-38 6-2 8 17 2 28 21 22 14-7 12 9 10-12 7-36 8 1 4 25 10 8 8 23 33-22v101H0Z"/><path d="m0 159 41-27 18 3 18-23 10-4 8 19 18 6 17 20 21-3 19-22 12 6 29-37v114H0Z" fill="#574f49"/></> :
           region==='mondstadt' ? <><path d="M-6 145q35-28 70-15 44 13 67-9 33-29 83-4v93H0Z"/><g transform="translate(147 120)" fill="#487875"><path d="m-8 5 4-29h6L7 5Z"/><path d="m-2-23-13-11 3-4 12 14 10-13 4 3-13 12 13 10-3 4-12-13-9 13-4-3Z"/></g></> :
+          region==='snezhnaya' ? <><path d="M-4 150 30 96l16 18 26-52 22 40 16-14 32 48 30-30 36 40v37H-4Z"/><path d="M0 160 40 124l22 14 30-34 24 30 28-14 36 32 28-22 22 20v26H0Z" fill="#5b7ba8"/><g fill="#27395f"><path d="M92 130h26v-24l5-10 4 10v-6l5 8v22h20v-22l5-14 5 14v22h10v28H92Z"/><circle cx="123" cy="86" r="2.6"/><circle cx="150" cy="78" r="2.2"/></g></> :
           <><path d="M0 133q28-5 48-27 18-14 43-11 29 2 50 18 32 21 70-4v101H0Z"/><path d="M35 82q18 5 36-1l-1 4q-17 5-34 1Zm4 10h28v3H39Zm5-8h3l-1 25h-4Zm15 0h3l2 22h-4Z" fill="#654b69"/></>}
         <g fill="none" stroke={light} strokeWidth=".8"><path d="M-8 47h55q7 0 6-3 0-3-7-3H29q-9 0-7-3 0-3 9-3h37m69 28h50q5 0 5 2t-5 2h-12q-6 0-6 3 1 2 7 2h42M5 119h28m21-2h27m61-29h60"/></g>
       </g>
@@ -56,6 +58,25 @@ function Seed() {
   </g>;
 }
 
+function Snowflake() {
+  const arm = <path d="M0 0V-11M0-4l-3-3M0-4l3-3M0-8l-2.6-2.6M0-8l2.6-2.6" />;
+  return <g fill="none" stroke="#e9f6ff" strokeWidth="1.1" strokeLinecap="round">
+    {range(6).map(i => <g key={i} transform={`rotate(${i * 60})`}>{arm}</g>)}
+    <circle r="1.4" fill="#e9f6ff" stroke="none"/>
+  </g>;
+}
+
+function Frost() {
+  return <g>
+    <g fill="none" stroke="#d6efff" strokeWidth="1.5" strokeLinejoin="round">
+      <path className="spell-trace" pathLength="1" d="M280 34 449 132.5v197L280 428 111 329.5v-197Z"/>
+      <path className="spell-trace second-stroke" pathLength="1" d="M280 34v394M111 132.5l338 197M449 132.5l-338 197"/>
+      <path className="spell-trace second-stroke" pathLength="1" opacity=".55" d="M280 86 404 158v146L280 376 156 304V158Z"/>
+    </g>
+    <g fill="#e9f6ff">{[[280,34],[449,132.5],[449,329.5],[280,428],[111,329.5],[111,132.5]].map(([x,y],i)=><path key={i} d="m0-7 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" transform={`translate(${x} ${y})`}/>)}</g>
+  </g>;
+}
+
 function Wind() {
   return <g>
     <g fill="none" strokeLinecap="round">
@@ -81,6 +102,7 @@ const pct = (v, o, d) => `${((v - o) / d * 100).toFixed(3)}%`;
 const FLOATERS = {
   liyue: { kind: 'lantern', half: 34, list: [[123,127,.95],[447,149,1.07],[397,66,.56],[105,274,.54],[454,290,.49]], lag: 145, phase: 1.9 },
   mondstadt: { kind: 'seed', half: 22, list: [[101,238,.78],[127,154,.85],[411,84,.85],[443,140,.67],[455,216,1.1],[381,327,.64]], lag: 110, phase: 1.4 },
+  snezhnaya: { kind: 'snow', half: 14, list: [[115,110,.9],[236,38,.7],[352,52,.85],[430,96,.7],[470,190,.9],[86,200,.75],[100,320,.8],[390,380,.7],[60,140,.5],[480,250,.5]], lag: 80, phase: .8 },
   inazuma: { kind: 'petal', half: 15, list: [[119,136,.94],[156,88,.65],[102,222,.62],[143,300,.9],[395,108,.7],[444,187,.91],[427,271,.66],[358,341,.58]], lag: 90, phase: .95 },
 };
 
@@ -89,7 +111,7 @@ export function Floaters({ region, id }) {
   return <div className="floaters" aria-hidden="true">{list.map(([x, y, s], i) => {
     const h = half * s;
     return <svg key={i} className={`floater floater-${kind}`} viewBox={`${-half} ${-half} ${half * 2} ${half * 2}`} style={{ left: pct(x - h, 41, 478), top: pct(y - h, 7, 453), width: pct(h * 2 + 41, 41, 478), height: pct(h * 2 + 7, 7, 453), '--lag': `${i * lag}ms`, '--phase': `${-i * phase}s` }}>
-      {kind === 'lantern' ? <LanternArt id={id}/> : <g transform={`rotate(${kind === 'seed' ? i * 28 - 32 : i * 59})`}>{kind === 'seed' ? <Seed/> : <Sakura i={i}/>}</g>}
+      {kind === 'lantern' ? <LanternArt id={id}/> : <g transform={`rotate(${kind === 'seed' ? i * 28 - 32 : kind === 'snow' ? i * 17 : i * 59})`}>{kind === 'seed' ? <Seed/> : kind === 'snow' ? <Snowflake/> : <Sakura i={i}/>}</g>}
     </svg>;
   })}</div>;
 }
@@ -100,7 +122,7 @@ function Sakura({ i }) {
   </g>;
 }
 export function Invocation({ region,id }) {
-  return region==='liyue' ? <Geo id={id}/> : region==='mondstadt' ? <Wind/> : <Electro/>;
+  return region==='liyue' ? <Geo id={id}/> : region==='mondstadt' ? <Wind/> : region==='snezhnaya' ? <Frost/> : <Electro/>;
 }
 
 export function Flourish({ region }) {
@@ -108,6 +130,7 @@ export function Flourish({ region }) {
   const lines = {
     liyue:'M104 298l32-32 151 117 151-148 14 14',
     mondstadt:'M84 282c-37 67 190 91 305 8 94-68 84-135 41-118',
+    snezhnaya:'M96 352q120-40 214-130 70-66 160-110-70 70-110 150-60 100-264 90',
     inazuma:'M100 348q114-18 255-187 42-48 103-82-64 49-91 93-116 134-225 168',
   };
   return <g pointerEvents="none">

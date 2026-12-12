@@ -204,6 +204,20 @@ function Gypsophila({ id }) {
   </g>;
 }
 
+function Fir() {
+  return <g>
+    <path d="M0 0Q-3 -50 0 -100" stroke="#33493f" strokeWidth="1.8" fill="none"/>
+    {range(12).map(i => {
+      const t = (i + 1) / 13, y = -100 * t + 2, len = 27 * (1 - t * .6), s = i % 2 ? 1 : -1;
+      return <g key={i}>
+        <path d={`M0 ${f(y)}Q${f(s * len * .5)} ${f(y - len * .42)} ${f(s * len)} ${f(y - len * .2)}Q${f(s * len * .5)} ${f(y - len * .02)} 0 ${f(y)}Z`} fill={i % 3 ? '#2b5650' : '#356a60'} stroke="#1d3b38" strokeWidth=".4"/>
+        <ellipse cx={f(s * len * .52)} cy={f(y - len * .3)} rx={f(len * .36)} ry={f(len * .1)} fill="#f4fbff" opacity=".92" transform={`rotate(${f(s * -14)} ${f(s * len * .52)} ${f(y - len * .3)})`}/>
+      </g>;
+    })}
+    <ellipse cy="-103" rx="3.4" ry="5" fill="#f4fbff" opacity=".9"/>
+  </g>;
+}
+
 export const FloralDefs = memo(function FloralDefs({ region, id }) {
   const p = s => `${id}-${s}`;
   return <defs>
@@ -225,7 +239,7 @@ export const FloralDefs = memo(function FloralDefs({ region, id }) {
         <radialGradient id={`${g}-pet`} cx=".5" cy="1" r="1.04" fx=".5" fy="1.02"><stop stopColor={c[3]}/><stop offset=".26" stopColor={c[2]}/><stop offset=".66" stopColor={c[1]}/><stop offset="1" stopColor={c[0]}/></radialGradient>
         <linearGradient id={`${g}-shine`}><stop stopColor="#fff" stopOpacity="0"/><stop offset=".5" stopColor="#fff" stopOpacity=".7"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
         <radialGradient id={`${g}-throat`}><stop stopColor={heart}/><stop offset=".55" stopColor={heart} stopOpacity=".72"/><stop offset="1" stopColor={heart} stopOpacity="0"/></radialGradient>
-        <radialGradient id={`${g}-occl`}><stop stopColor="#1a0610" stopOpacity="0"/><stop offset=".78" stopColor="#1a0610" stopOpacity="0"/><stop offset=".93" stopColor="#1a0610" stopOpacity=".36"/><stop offset="1" stopColor="#1a0610" stopOpacity="0"/></radialGradient>
+        <radialGradient id={`${g}-occl`}><stop stopColor={c[3]} stopOpacity="0"/><stop offset=".78" stopColor={c[3]} stopOpacity="0"/><stop offset=".93" stopColor={c[3]} stopOpacity=".5"/><stop offset="1" stopColor={c[3]} stopOpacity="0"/></radialGradient>
         <radialGradient id={`${g}-core`}><stop stopColor={c[3]}/><stop offset="1" stopColor={c[2]}/></radialGradient>
         <radialGradient id={`${g}-disk`}><stop stopColor="#f7c75a"/><stop offset=".7" stopColor={heart}/><stop offset="1" stopColor="#5a3412"/></radialGradient>
         <g id={p(`flower${i}`)}><Bloom type={region.types[i]} g={g} c={c} heart={heart} seed={11 + i * 7}/></g>
@@ -239,6 +253,7 @@ export const FloralDefs = memo(function FloralDefs({ region, id }) {
     <g id={p('blade2')}><Leaf id={id} len={96} wid={11} seed={21} bend={.18}/></g>
     <g id={p('euc')}><Leaf id={id} len={22} wid={10.5} seed={5} round bend={.04}/></g>
     <g id={p('sprig')}><Sprig id={id}/></g>
+    <g id={p('fir')}><Fir/></g>
     <g id={p('gyp')}>{range(5).map(i => <ellipse key={i} cy="-2.1" rx="1.65" ry="2.3" transform={`rotate(${i * 72})`} fill="#fff7e8" stroke="#dccaa2" strokeWidth=".22"/>)}<circle r=".95" fill="#d7b866"/></g>
     <g id={p('lace')}><Gypsophila id={id}/></g>
   </defs>;

@@ -16,6 +16,7 @@ export function Icon({ name, size = 20, ...props }) {
     check: <path d="m5 12 5 5 9-10" />,
     Geo: <><path d="m12 1 10 10-10 12L2 13Zm0 5-6 7 6 6 6-8-5-5-5 7 4 3 3-4-2-2-2 3" /></>,
     Anemo: <><path d="M3 3c0 6 2 10 8 13C6 16 3 14 2 11c0 6 4 9 9 9m10-17c0 6-2 10-8 13 5 0 8-2 9-5 0 6-4 9-9 9M12 12l2 6-2 5-2-5Z" /></>,
+    Cryo: <path d="M12 2v20M4 7l16 10M4 17 20 7M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M3.2 10.8l3.3-.4-.8-3.2M20.8 13.2l-3.3.4.8 3.2M3.2 13.2l3.3.4-.8 3.2M20.8 10.8l-3.3-.4.8-3.2" />,
     Electro: <><circle cx="12" cy="12" r="9.5" /><path d="M12 2.5c-6 3-6 8-2 9 2 .5 4-2 2-4m8 10c0-7-4-9-7-6-1.5 1.5-.5 4.5 2 4.5M4 18c6 3 10 1 9-3-.4-2.4-3-3.4-5-1" /></>,
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
@@ -50,7 +51,7 @@ export function Landscape() {
 
 export function Postage({ region }) {
   const id = useId();
-  const colors = { liyue: ['#edc47e','#ae874b','#6c633d','#374e46'], mondstadt: ['#c3d8b9','#7ca697','#4f8076','#355e59'], inazuma: ['#e3bcd0','#ac8eaf','#786989','#4c4965'] }[region.id];
+  const colors = { liyue: ['#edc47e','#ae874b','#6c633d','#374e46'], mondstadt: ['#c3d8b9','#7ca697','#4f8076','#355e59'], inazuma: ['#e3bcd0','#ac8eaf','#786989','#4c4965'], snezhnaya: ['#d3e9f9','#8fb4da','#5b7db0','#2e4574'] }[region.id];
   return <svg className="postage" viewBox="0 0 68 68" aria-hidden="true">
     <defs><clipPath id={id}><circle cx="34" cy="34" r="29"/></clipPath></defs>
     <circle cx="34" cy="34" r="32" fill="none" stroke={colors[0]} opacity=".55" strokeWidth=".8"/>
@@ -61,7 +62,8 @@ export function Postage({ region }) {
       <path fill={colors[3]} d="m0 50 13-7 13 1 11-5 8 3 8-8 16-2v36H0Z"/>
       {region.id === 'liyue' ? <g fill={colors[3]}><path d={tower} transform="translate(44 42) scale(.86)"/><path d={pine} transform="translate(15 47) scale(.45)"/></g> :
         region.id === 'mondstadt' ? <g fill={colors[3]}><path d="m27 46 3-21 6 1 3 19Z"/><path d="m32 25-10-7 3-4 8 10 7-10 4 3-10 9 10 7-3 3-8-9-7 10-4-3Z"/></g> :
-        <g fill={colors[3]}><path d="M20 20q13 5 31-1l-1 4q-14 5-30 1Zm3 9h26v3H23Zm4-6h4l-1 22h-4Zm15 0h3l2 20h-4Z"/></g>}
+        region.id === 'inazuma' ? <g fill={colors[3]}><path d="M20 20q13 5 31-1l-1 4q-14 5-30 1Zm3 9h26v3H23Zm4-6h4l-1 22h-4Zm15 0h3l2 20h-4Z"/></g> :
+        <g fill={colors[3]}><path d="M16 50V36h4l2-6 2 6h4V26l3-8 3 8v10h3v-8l2-4 2 4v8h4l2-5 2 5h5v14Z"/><circle cx="33" cy="15" r="1.6"/><path d="m11 52 6-9 5 9ZM47 52l5-8 6 8Z"/></g>}
       <g stroke={colors[0]} opacity=".6" strokeWidth=".7"><path d="m9 51 17 1m10-5 14-1M19 56l22-2m-9 6 13-2M6 22h12m25 7h13"/></g>
     </g>
   </svg>;

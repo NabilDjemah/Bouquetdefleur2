@@ -4,7 +4,7 @@ A personalized flower delivery built with React and Vite. Each regional bouquet 
 
 ## Using it
 
-Tap or click a bouquet to step inside. It opens full screen: swipe or use the arrow keys to travel between regions, and pinch, double-tap or scroll to zoom in on the petals.
+Tap or click a bouquet to step inside. It opens full screen: swipe or use the arrow keys to travel between regions, and tap to scatter petals. Ambient music starts on its own (browsers require one tap or key press first) and can be muted from the Sound button.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npm run dev
 
 ## Personalize a gift
 
-Open `/?name=Sam&from=Nabil&region=liyue`. The available regions are `liyue`, `mondstadt`, and `inazuma`. Changing the region updates the address so the current arrangement can be shared.
+Open `/?name=Sam&from=Nabil&region=liyue`. The available regions are `liyue`, `mondstadt`, `inazuma`, and `snezhnaya`. Changing the region updates the address so the current arrangement can be shared.
 
 ## Production
 

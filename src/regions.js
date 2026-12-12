@@ -32,6 +32,17 @@ export const regions = [
     notes: ['Loose pink petals gather around the Sacred Sakura. Here, a few small flowering branches hold the shape of that drifting cloud.', 'Called the lycoris by poets, this red bloom grows in places touched by conflict. Its curled petals frame long, delicate stamens.'],
     letter: 'A shower of sakura petals followed me down the shrine steps. This little bunch is my way of sharing the walk with you, even from far away.',
   },
+  {
+    id: 'snezhnaya', name: 'Snezhnaya', element: 'Cryo', place: 'Zapolyarny Palace', title: 'Frost Over Zapolyarny',
+    epithet: 'The nation of love', number: '04', tint: '#a9d8f5',
+    sky: '#15233f', mist: '#46648f', wrap: ['#9dbfe0', '#506f9c', '#27395f'],
+    flowers: ['Frost Rose', 'Hoarfrost Aster'], types: ['silk', 'aster'],
+    hearts: ['#e6f5ff', '#bfe3ff'], ritual: 'the winter sigil', craft: 'A glowing Cryo snowflake sigil, drifting snow, snow-dusted fir boughs, ice shards, and a silver ribbon with a frost charm.',
+    colors: [['#f6fcff', '#d2e8fa', '#9fc3e8', '#5a79b2'], ['#ffffff', '#e6f3fc', '#b9d7f0', '#7092c2']],
+    text: 'Frost Roses and Hoarfrost Asters, wrapped against the cold and tied with a silver ribbon.',
+    notes: ['Each layered bloom is dusted with a rim of ice. It keeps its shape through the longest nights near Zapolyarny Palace.', 'Fine petals crowd around a pale heart, edged in white frost that never melts. Travelers say it blooms brightest in the deepest cold.'],
+    letter: 'It was snowing when I gathered these in Snezhnaya, and every petal was edged in frost. Cold as it was out there, I could not stop thinking of you, so I hurried to bring these home.',
+  },
 ];
 
 export function readGift(search) {
